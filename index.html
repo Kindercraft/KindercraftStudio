@@ -1,0 +1,822 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="KinderCraft Studio helps preschools with custom websites, photography, catering arrangements, website management and digital records.">
+<title>KinderCraft Studio | We Digitize Your Experience</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --purple: #49346c;
+  --purple-light: #71558e;
+  --cream: #fffaf2;
+  --pink: #f7dce5;
+  --yellow: #f8e8ad;
+  --green: #dcebdc;
+  --text: #37313e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 5%;
+  background: var(--cream);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #eee6df;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--purple);
+  letter-spacing: -1px;
+}
+
+.logo span { color: #d28a9e; }
+
+.nav-links {
+  display: flex;
+  gap: 27px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-links a:hover { color: #b36c91; }
+
+.nav-button {
+  background: var(--purple);
+  color: white;
+  padding: 11px 20px;
+  border-radius: 30px;
+}
+
+.menu-btn {
+  display: none;
+  border: 0;
+  background: none;
+  font-size: 27px;
+  color: var(--purple);
+  cursor: pointer;
+}
+
+.hero {
+  padding: 95px 0 85px;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: 30px;
+  background: var(--pink);
+  color: var(--purple);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(43px, 6vw, 70px);
+  line-height: 1.12;
+  color: var(--purple);
+  margin-bottom: 22px;
+}
+
+h1 span { color: #c77e9a; }
+
+.hero p {
+  max-width: 530px;
+  font-size: 17px;
+  color: #716a76;
+  margin-bottom: 30px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.btn {
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-block;
+  transition: .2s;
+}
+
+.btn:hover { transform: translateY(-3px); }
+
+.primary {
+  background: var(--purple);
+  color: white;
+}
+
+.secondary {
+  border: 1px solid var(--purple);
+  color: var(--purple);
+}
+
+.hero-art {
+  min-height: 380px;
+  background: var(--pink);
+  border-radius: 48% 52% 40% 60% / 50% 40% 60% 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  text-align: center;
+}
+
+.hero-art-inner {
+  padding: 30px;
+}
+
+.hero-art .big {
+  font-size: 105px;
+  line-height: 1.4;
+}
+
+.hero-art h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--purple);
+  font-size: 31px;
+}
+
+.hero-art p {
+  font-size: 13px;
+  margin: 8px auto;
+  max-width: 230px;
+}
+
+.float {
+  position: absolute;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  width: 75px;
+  height: 75px;
+}
+
+.float.one { background: var(--yellow); top: 0; left: 5%; }
+.float.two { background: var(--green); bottom: 5%; right: 0; }
+.float.three { background: white; bottom: 0; left: 5%; }
+
+section { padding: 85px 0; }
+
+.section-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 48px;
+}
+
+.section-heading small {
+  color: #bb7895;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--purple);
+  font-size: clamp(33px, 4vw, 46px);
+  margin: 12px 0;
+}
+
+.section-heading p { color: #77717b; }
+
+.services { background: #fff; }
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.service-card {
+  padding: 30px 25px;
+  border-radius: 22px;
+  background: var(--cream);
+  transition: .25s;
+  border: 1px solid #f1eae5;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px #49346c12;
+}
+
+.service-icon {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  font-size: 29px;
+  margin-bottom: 19px;
+}
+
+.bg-pink { background: var(--pink); }
+.bg-yellow { background: var(--yellow); }
+.bg-green { background: var(--green); }
+
+.service-card h3 {
+  color: var(--purple);
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.service-card p {
+  color: #77717b;
+  font-size: 14px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.about-art {
+  background: var(--green);
+  border-radius: 30px;
+  min-height: 350px;
+  display: grid;
+  place-items: center;
+  font-size: 110px;
+}
+
+.about-text h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--purple);
+  font-size: 42px;
+  line-height: 1.2;
+  margin: 14px 0 20px;
+}
+
+.about-text p {
+  color: #77717b;
+  margin-bottom: 15px;
+}
+
+.check {
+  margin: 13px 0;
+  color: var(--purple);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.process { background: #f7f0f5; }
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.process-card {
+  background: white;
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.number {
+  font-size: 30px;
+  font-weight: 800;
+  color: #c77e9a;
+  margin-bottom: 12px;
+}
+
+.process-card h3 {
+  color: var(--purple);
+  margin-bottom: 8px;
+}
+
+.process-card p {
+  font-size: 14px;
+  color: #77717b;
+}
+
+.cta {
+  background: var(--purple);
+  color: white;
+  text-align: center;
+  padding: 75px 20px;
+  border-radius: 30px;
+  margin: 70px auto;
+  width: min(1120px, 90%);
+}
+
+.cta h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 43px;
+  margin-bottom: 14px;
+}
+
+.cta p {
+  color: #e3dbea;
+  margin-bottom: 25px;
+}
+
+.cta .btn {
+  background: white;
+  color: var(--purple);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+}
+
+.contact-info h3 {
+  color: var(--purple);
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.contact-info p { color: #77717b; margin-bottom: 23px; }
+
+.contact-detail {
+  background: white;
+  padding: 17px;
+  border-radius: 13px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.contact-form {
+  background: white;
+  padding: 30px;
+  border-radius: 22px;
+}
+
+.contact-form h3 {
+  color: var(--purple);
+  margin-bottom: 20px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 14px;
+  border: 1px solid #e8e0e9;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  background: #fffdfb;
+}
+
+textarea { resize: vertical; min-height: 120px; }
+
+button[type="submit"] {
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+}
+
+footer {
+  background: #302342;
+  color: white;
+  padding: 45px 5%;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+footer p {
+  color: #d4cbdc;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+footer a { color: #f3c5d6; }
+
+@media(max-width: 800px) {
+  .hero-grid, .about-grid, .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero { padding: 65px 0; }
+  .hero-art { min-height: 300px; }
+
+  .service-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-grid { grid-template-columns: 1fr; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    background: var(--cream);
+    flex-direction: column;
+    padding: 25px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .nav-links.active { display: flex; }
+  .menu-btn { display: block; }
+}
+
+@media(max-width: 520px) {
+  .service-grid { grid-template-columns: 1fr; }
+  .cta h2 { font-size: 32px; }
+  .about-text h2 { font-size: 34px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#" class="logo">KinderCraft<span>.</span></a>
+
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#contact" class="nav-button" onclick="closeMenu()">Contact Us</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div>
+      <span class="tag">PRESCHOOL BRANDING & DIGITAL EXPERIENCES</span>
+
+      <h1>We digitize <span>your experience.</span></h1>
+
+      <p>
+        From creating your preschool's website to capturing
+        its special moments, KinderCraft Studio helps bring
+        your school's ideas and requirements to life.
+      </p>
+
+      <div class="buttons">
+        <a href="#services" class="btn primary">Explore Our Services</a>
+        <a href="#contact" class="btn secondary">Let's Talk</a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="float one">🎨</div>
+      <div class="float two">📸</div>
+      <div class="float three">🌼</div>
+
+      <div class="hero-art-inner">
+        <div class="big">🏫</div>
+        <h2>Little ideas.<br>Big possibilities.</h2>
+        <p>Creative digital solutions for growing schools.</p>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<section class="services" id="services">
+  <div class="container">
+
+    <div class="section-heading">
+      <small>WHAT WE DO</small>
+      <h2>Everything your preschool needs.</h2>
+      <p>
+        We offer flexible services designed around your
+        school's requirements and vision.
+      </p>
+    </div>
+
+    <div class="service-grid">
+
+      <div class="service-card">
+        <div class="service-icon bg-pink">💻</div>
+        <h3>Website Development</h3>
+        <p>
+          Custom-designed, mobile-friendly websites
+          that showcase your school, programs,
+          facilities and admissions.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon bg-yellow">📸</div>
+        <h3>Photography & Photoshoots</h3>
+        <p>
+          Professional photography for school events,
+          annual days, classroom activities and
+          special celebrations.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon bg-green">🍽️</div>
+        <h3>Catering Arrangements</h3>
+        <p>
+          Helping you fulfil catering requirements
+          for school functions and occasions through
+          suitable service providers.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon bg-yellow">🔧</div>
+        <h3>Website Management</h3>
+        <p>
+          Regular website updates, new announcements,
+          gallery additions, content changes
+          and maintenance.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon bg-pink">📁</div>
+        <h3>Digital Records</h3>
+        <p>
+          Digitization and organization of school
+          information and records through
+          suitable digital solutions.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon bg-green">✨</div>
+        <h3>Custom Requirements</h3>
+        <p>
+          Have something different in mind?
+          We work around your requirements to
+          create suitable digital solutions.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about-grid">
+
+    <div class="about-art">🌈📚</div>
+
+    <div class="about-text">
+      <span class="tag">ABOUT KINDERCRAFT</span>
+
+      <h2>Your vision. Our creative solutions.</h2>
+
+      <p>
+        KinderCraft Studio is a preschool-focused
+        digital and creative services studio.
+        We believe every school deserves a strong
+        digital identity and a professional way
+        to showcase its activities.
+      </p>
+
+      <p>
+        Whether you need a website built from scratch,
+        photographs of your school's celebrations,
+        website updates or help fulfilling a specific
+        requirement, we aim to make the process simple.
+      </p>
+
+      <div class="check">✓ Solutions tailored to your school</div>
+      <div class="check">✓ Mobile-friendly website experiences</div>
+      <div class="check">✓ Flexible creative services</div>
+      <div class="check">✓ Support for ongoing requirements</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="process">
+  <div class="container">
+
+    <div class="section-heading">
+      <small>HOW WE WORK</small>
+      <h2>Simple. Collaborative. Flexible.</h2>
+      <p>We understand your requirements before creating a solution.</p>
+    </div>
+
+    <div class="process-grid">
+
+      <div class="process-card">
+        <div class="number">01</div>
+        <h3>Understand</h3>
+        <p>We discuss your school's ideas, requirements and expectations.</p>
+      </div>
+
+      <div class="process-card">
+        <div class="number">02</div>
+        <h3>Create</h3>
+        <p>We develop a suitable website or coordinate the requested creative service.</p>
+      </div>
+
+      <div class="process-card">
+        <div class="number">03</div>
+        <h3>Deliver & Support</h3>
+        <p>We present the completed work and provide agreed ongoing support.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>Let's create something wonderful.</h2>
+  <p>Your preschool has a story. Let's help the world see it.</p>
+  <a href="#contact" class="btn">Get in Touch →</a>
+</div>
+
+
+<section id="contact">
+  <div class="container">
+
+    <div class="section-heading">
+      <small>CONTACT & SUPPORT</small>
+      <h2>Let's connect.</h2>
+      <p>
+        Have a website idea, photography requirement
+        or something else in mind? We'd love to hear from you.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-info">
+        <h3>We're here to help.</h3>
+        <p>
+          Tell us what your preschool needs.
+          Let's discuss how KinderCraft Studio
+          can bring your ideas to life.
+        </p>
+
+        <div class="contact-detail">
+          ✉️ Email<br>
+          <a href="mailto:amitw583@gmail.com">
+            amitw583@gmail.com
+          </a>
+        </div>
+
+        <div class="contact-detail">
+          📞 Phone<br>
+          <a href="tel:+918976658666">
+            +91 8976658666
+          </a>
+        </div>
+
+        <div class="contact-detail">
+          💬 WhatsApp Support<br>
+          <a href="https://wa.me/918976658666"
+             target="_blank">
+            Chat with KinderCraft Studio → 8976658666
+          </a>
+        </div>
+
+        <div class="contact-detail">
+          📍 Serving Navi Mumbai & Mumbai
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+      <form class="contact-form" onsubmit="sendEmail(event)">
+        <h3>Send us an enquiry</h3>
+
+        <input id="name" type="text"
+          placeholder="Your name" required>
+
+        <input id="school" type="text"
+          placeholder="School / Organisation name" required>
+
+        <input id="email" type="email"
+          placeholder="Your email address" required>
+
+        <select id="service" required>
+          <option value="">Select a service</option>
+          <option>Website Development</option>
+          <option>Photography & Photoshoots</option>
+          <option>Catering Arrangements</option>
+          <option>Website Management</option>
+          <option>Digital Records</option>
+          <option>Other Requirements</option>
+        </select>
+
+        <textarea id="message"
+          placeholder="Tell us about your requirements..."
+          required></textarea>
+
+        <button type="submit" class="btn primary">
+          Submit Enquiry →
+        </button>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div>
+      <div class="logo" style="color:white">KinderCraft<span>.</span></div>
+      <p>We digitize your experience.</p>
+      <p>Preschool branding & digital experiences.</p>
+    </div>
+
+    <div>
+      <strong>Quick Links</strong>
+      <p><a href="#services">Our Services</a></p>
+      <p><a href="#about">About Us</a></p>
+      <p><a href="#contact">Contact & Support</a></p>
+    </div>
+  </div>
+
+  <p style="margin-top:35px;border-top:1px solid #ffffff25;padding-top:20px">
+    © <span id="year"></span> KinderCraft Studio. All rights reserved.
+  </p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("active");
+}
+
+function closeMenu() {
+  document.getElementById("navLinks").classList.remove("active");
+}
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+
+
+  const body = encodeURIComponent(
+    "Name: " + name +
+    "\nSchool: " + school +
+    "\nEmail: " + sender +
+    "\nService: " + service +
+    "\nRequirements: " + message
+  );
+
+  window.location.href =
+    "mailto:" + email +
+    "?subject=" + subject +
+    "&body=" + body;
+}
+</script>
+
+</body>
+</html>
